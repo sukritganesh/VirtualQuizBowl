@@ -1,6 +1,7 @@
 import soundLibrary from './soundLibrary.json' with { type: 'json' }
 import narrators from '../../shared/narrators.json' with { type: 'json' }
 import { followWordCues, readWordCues, type WordCue } from './wordTimings.ts'
+import { fetchLocal } from './desktopApi.ts'
 
 export { soundLibrary, narrators }
 export type Engine = keyof typeof narrators
@@ -161,7 +162,7 @@ function browserSpeech(text: string, preferences: AudioPreferences, events: Spee
 type NarrationClip = { wav: Blob; cues: WordCue[] }
 
 async function fetchNarration(text: string, narrator: Narrator, signal: AbortSignal): Promise<NarrationClip> {
-  const response = await fetch('/api/narration', { method: 'POST', signal, cache: 'no-store',
+  const response = await fetchLocal('/api/narration', { method: 'POST', signal, cache: 'no-store',
     headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...narrator, text }) })
   if (!response.ok || !response.headers.get('content-type')?.startsWith('audio/wav')) {
     const error = await response.json().catch(() => null)

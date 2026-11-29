@@ -185,7 +185,7 @@
     }
   },
   "browser": {
-    "name": "Browser speech",
+    "name": "Windows voices",
     "default": "",
     "voices": []
   }

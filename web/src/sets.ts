@@ -1,10 +1,7 @@
-import Ajv2020 from 'ajv/dist/2020'
-import schema from '../../schemas/trivia-set.schema.json'
+import validate from './validate-set.cjs'
 
 export type Question = { id: string; question: string; answer: string; aliases?: string[] }
 export type TriviaSet = { mode: 'trivia'; title: string; category?: string; questions: Question[] }
-
-const validate = new Ajv2020().compile<TriviaSet>(schema)
 
 export function parseSet(data: unknown): TriviaSet {
   if (!validate(data)) {

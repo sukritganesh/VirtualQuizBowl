@@ -17,5 +17,5 @@ Read the [game overview](GAME_OVERVIEW.md) before changing how the game plays. R
 ## Change history, releases, and scratch work
 
 - Keep a separate, tracked `CHANGELOG.md` at the repository root. Add a short entry under `Unreleased` in the same PR as each meaningful change. Describe its effect on players or contributors. Use the branch or PR description for work still in progress.
-- Group completed changes into periodic releases. When cutting a release from `main`, move the corresponding entries under the release version and date, tag the released commit, and leave an `Unreleased` section for the next changes.
+- Cut a Windows release from `main` only when the owner explicitly requests it. Move the corresponding entries under the release version and date, tag the released commit, attach the tested installer to the GitHub Release, and leave an `Unreleased` section. Local builds and beta PRs can be tested between releases.
 - Use the root `scratch/` folder for temporary plans, experiments, and generated files. Add `/scratch/` to the root `.gitignore` before first use. Anything needed to build, run, or understand the game belongs in a tracked location.

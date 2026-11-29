@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { Game } from './game'
 import type { Question } from './sets'
+import { fetchLocal } from './desktopApi.ts'
 
 export type Verdict = { transcript: string; correct: boolean }
 const judgeTimedOut = "The judge couldn't finish in time. You can mark this answer manually."
@@ -12,9 +13,9 @@ async function apiError(response: Response, fallback: string) {
 
 export async function prepareMicrophone(signal: AbortSignal) {
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-    throw new Error('Open the game on localhost in a browser with microphone recording support.')
+    throw new Error('Microphone recording is unavailable. Check Windows microphone permissions or choose manual scoring.')
   }
-  const response = await fetch('/api/ready', { signal: AbortSignal.any([signal, AbortSignal.timeout(60000)]) })
+  const response = await fetchLocal('/api/ready', { signal: AbortSignal.any([signal, AbortSignal.timeout(60000)]) })
   if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
     throw await apiError(response, 'Start the local AI service, or choose manual scoring.')
   }
@@ -85,7 +86,7 @@ export function useSpokenAnswer(stream: MediaStream | null, question: Question, 
     data.set('key', JSON.stringify({ question: question.question, answer: question.answer, aliases: question.aliases ?? [] }))
     async function grade() {
       try {
-        const response = await fetch('/api/answers', {
+        const response = await fetchLocal('/api/answers', {
           method: 'POST', body: data, signal: AbortSignal.any([controller.signal, deadline]),
         })
         if (!response.ok) {

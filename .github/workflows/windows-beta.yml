@@ -1,0 +1,39 @@
+name: Windows beta installer
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/windows-beta.yml'
+      - 'src-tauri/**'
+      - 'scripts/**'
+      - 'web/**'
+      - 'api/**'
+      - 'shared/**'
+      - 'package*.json'
+      - 'vite.config.ts'
+      - 'tsconfig.json'
+      - 'design/trivia-ui/mockups/screen.css'
+      - 'schemas/**'
+      - 'sets/trivia/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Virtual-Quiz-Bowl-Windows-x64
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error

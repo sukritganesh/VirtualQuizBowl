@@ -115,7 +115,8 @@ def ollama(path: str, payload: dict, timeout: int = 90) -> dict:
     # A loopback-only destination also bypasses system HTTP proxies.
     if OLLAMA_MODEL.endswith(":cloud") or "-cloud" in OLLAMA_MODEL:
         raise NotReady("Choose an Ollama model installed for local inference.")
-    request = Request("http://127.0.0.1:11434/api/" + path, data=json.dumps(payload).encode(),
+    address = os.getenv("VQB_OLLAMA_URL", "http://127.0.0.1:11434")
+    request = Request(address + "/api/" + path, data=json.dumps(payload).encode(),
                       headers={"Content-Type": "application/json"})
     try:
         with build_opener(ProxyHandler({})).open(request, timeout=timeout) as response:

@@ -1,0 +1,19 @@
+{
+  "productName": "Virtual Quiz Bowl Local",
+  "identifier": "com.triviamate.virtualquizbowl.local",
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Virtual Quiz Bowl · Local",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 640,
+        "minHeight": 520,
+        "backgroundColor": "#090F1C",
+        "useHttpsScheme": true,
+        "dragDropEnabled": false
+      }
+    ]
+  }
+}
