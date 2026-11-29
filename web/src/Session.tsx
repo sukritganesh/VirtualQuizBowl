@@ -1,10 +1,10 @@
-import { Fragment, useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { BrandRail, type RoundSession } from './Home'
 import { MuteButton, SettingsButton, useAudio } from './AudioSettings'
 import { startGame, transition, type Command, type Game } from './game'
 import { useNarration } from './useNarration'
 import { useSpokenAnswer } from './spokenAnswers'
-import { playSound, type SoundCue } from './audio'
+import { modelDefault, playSound, type SoundCue } from './audio'
 
 const shortcuts: Record<string, Command | undefined> = {
   a: 'buzz', r: 'reveal', c: 'correct', i: 'incorrect', n: 'next',
@@ -46,8 +46,10 @@ function useCountdown(deadline: number | null, send: RoundProps['send']) {
   return seconds
 }
 
-function Round({ game, set, stream, audio, send, onQuit }: RoundProps) {
-  const { preferences } = useAudio()
+function Round({ game, set, stream, audio, localNarration, send, onQuit }: RoundProps) {
+  const { preferences: saved } = useAudio()
+  const preferences = useMemo(() => localNarration || saved.narrator.engine === 'browser'
+    ? saved : { ...saved, narrator: modelDefault('browser') }, [localNarration, saved])
   const question = set.questions[game.index]
   const { phase, outcome } = game
   const spoken = useSpokenAnswer(stream, question, game)
@@ -100,7 +102,7 @@ function Round({ game, set, stream, audio, send, onQuit }: RoundProps) {
   const timed = phase === 'buzz' || phase === 'answer'
   const label = {
     reading: preferences.muted || preferences.volume === 0 ? 'Reading silently' : narration.failed ? 'Voice unavailable'
-      : narration.preparing ? 'Preparing host voice' : narration.browserFallback ? 'Browser host is reading' : 'Host is reading',
+      : narration.preparing ? 'Preparing host voice' : narration.browserFallback ? 'Windows voice is reading' : 'Host is reading',
     buzz: 'Buzz window open',
     answer: automatic ? 'Recording answer' : 'Buzzed in',
     grade: automatic ? (spoken.error ? 'Could not check answer' : 'Checking answer') : 'Mark your answer',
@@ -161,14 +163,14 @@ function Round({ game, set, stream, audio, send, onQuit }: RoundProps) {
   </>
 }
 
-export function Session({ set, stream, audio, onQuit }: RoundSession & { onQuit: () => void }) {
+export function Session({ set, stream, audio, localNarration, onQuit }: RoundSession & { onQuit: () => void }) {
   const [game, dispatch] = useReducer(transition, set.questions.length, startGame)
   const send = useCallback((command: Command) => dispatch({ command, now: performance.now() }), [])
   const activeStream = game.phase === 'summary' ? null : stream
   useEffect(() => () => activeStream?.getTracks().forEach(track => track.stop()), [activeStream])
   useEffect(() => () => audio.clear(), [audio])
   useEffect(() => { if (game.phase === 'summary') audio.clear() }, [audio, game.phase])
-  if (game.phase !== 'summary') return <Round key={game.index} game={game} set={set} stream={stream} audio={audio} send={send} onQuit={onQuit}/>
+  if (game.phase !== 'summary') return <Round key={game.index} game={game} set={set} stream={stream} audio={audio} localNarration={localNarration} send={send} onQuit={onQuit}/>
   return <><BrandRail/><main className="summary">
     <span className="eyebrow">Set complete</span><h1>{set.title}</h1>
     <div className="total"><strong>{game.counts.correct * 5}</strong><span>points</span></div>

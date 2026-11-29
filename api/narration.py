@@ -17,7 +17,7 @@ from pydantic import BaseModel, Field, model_validator
 from .kokoro_timing import word_starts_ms
 
 ROOT = Path(__file__).resolve().parents[1]
-MODELS = ROOT / ".models" / "narration"
+MODELS = Path(os.getenv("VQB_MODELS_DIR", ROOT / ".models")) / "narration"
 CATALOG = json.loads((ROOT / "shared" / "narrators.json").read_text("utf-8"))
 GPU_ORT_VERSION = "1.23.2"  # CUDA 12 and cuDNN 9, shared with Whisper.
 KOKORO_RUNTIME = MODELS / "kokoro" / f"ort-{GPU_ORT_VERSION}-{sys.implementation.cache_tag}-{sysconfig.get_platform()}"

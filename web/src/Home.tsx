@@ -5,6 +5,7 @@ import buzzer from './assets/buzzer.png'
 import { MuteButton, SettingsButton, useAudio } from './AudioSettings'
 import { RoundAudio } from './audio'
 import { SetBrowser } from './SetBrowser'
+import { LocalAiSetup, useLocalAi } from './LocalAi'
 
 export function BrandRail({ home = false }: { home?: boolean }) {
   return <header className="rail">
@@ -15,11 +16,14 @@ export function BrandRail({ home = false }: { home?: boolean }) {
   </header>
 }
 
-export type RoundSession = { set: TriviaSet; stream: MediaStream | null; audio: RoundAudio }
+export type RoundSession = { set: TriviaSet; stream: MediaStream | null; audio: RoundAudio; localNarration: boolean }
 
 export function Home({ onPlay }: { onPlay: (session: RoundSession) => void }) {
   const { preferences } = useAudio()
-  const [ai, setAI] = useState(true)
+  const runtime = useLocalAi()
+  const localNarration = runtime.phase === 'ready'
+  const [useSpokenScoring, setAI] = useState(true)
+  const ai = localNarration && useSpokenScoring
   const [starting, setStarting] = useState('')
   const connection = useRef<AbortController | null>(null)
   useEffect(() => () => connection.current?.abort(), [])
@@ -34,8 +38,8 @@ export function Home({ onPlay }: { onPlay: (session: RoundSession) => void }) {
   async function play() {
     if (!selected || connection.current) return
     const audio = new RoundAudio()
-    const localVoice = !preferences.muted && preferences.volume > 0 && preferences.narrator.engine !== 'browser'
-    if (!ai && !localVoice) { onPlay({ set: selected, stream: null, audio }); return }
+    const localVoice = localNarration && !preferences.muted && preferences.volume > 0 && preferences.narrator.engine !== 'browser'
+    if (!ai && !localVoice) { onPlay({ set: selected, stream: null, audio, localNarration }); return }
     const controller = new AbortController()
     connection.current = controller
     let stream: MediaStream | null = null
@@ -56,7 +60,7 @@ export function Home({ onPlay }: { onPlay: (session: RoundSession) => void }) {
       })])
       if (!controller.signal.aborted) {
         connection.current = null
-        onPlay({ set: selected, stream, audio })
+        onPlay({ set: selected, stream, audio, localNarration })
       }
     } catch (err) {
       if (!controller.signal.aborted) setError(err instanceof Error ? err.message : 'Microphone unavailable.')
@@ -113,7 +117,9 @@ export function Home({ onPlay }: { onPlay: (session: RoundSession) => void }) {
           setError('')
           setBrowsing(false)
         }}/>}
-        <label className="scoring-mode"><input type="checkbox" checked={ai} onChange={event => { setAI(event.target.checked); setError('') }}/> Use local AI to score my spoken answers</label>
+        {localNarration
+          ? <label className="scoring-mode"><input type="checkbox" checked={ai} onChange={event => { setAI(event.target.checked); setError('') }}/> Use local AI to score my spoken answers</label>
+          : <LocalAiSetup {...runtime}/>}
         {error && <p className="file-error" role="alert">{error}</p>}
         <div className="actions home-actions">
           <button className="primary" disabled={!selected || loading} onClick={() => void play()}>Play <span aria-hidden="true">→</span></button>

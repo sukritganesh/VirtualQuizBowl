@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Virtual Quiz Bowl opens as an installed Windows desktop app. Play with manual scoring and a Windows voice while optional local speech and judging tools set up in the background. The beta includes a per-user installer and a separate local build for testing.
+
 - Home now alternates its two songs. Settings and the pause menu share two new songs that resume where you left off. Voice and sound previews temporarily mute the music.
 
 - Browse Automotive → Supercars for five 20-question rounds. Supercar Icons joins four new medium-difficulty packs covering Ferrari, modern supercars, electric supercars, and a mix of supercar history and culture.

@@ -1,0 +1,61 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Virtual Quiz Bowl",
+  "version": "0.1.0-beta.1",
+  "identifier": "com.triviamate.virtualquizbowl",
+  "build": {
+    "beforeBuildCommand": "npm run ui:build",
+    "frontendDist": "../web/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Virtual Quiz Bowl",
+        "width": 1100,
+        "height": 760,
+        "minWidth": 640,
+        "minHeight": 520,
+        "backgroundColor": "#090F1C",
+        "useHttpsScheme": true,
+        "dragDropEnabled": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' ipc: http://ipc.localhost https://ipc.localhost http://127.0.0.1:*; object-src 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "icons/icon.ico"
+    ],
+    "resources": {
+      "../api/server.py": "api/server.py",
+      "../api/inference.py": "api/inference.py",
+      "../api/narration.py": "api/narration.py",
+      "../api/kokoro_timing.py": "api/kokoro_timing.py",
+      "../api/prepare.py": "api/prepare.py",
+      "../api/prepare_narration.py": "api/prepare_narration.py",
+      "../api/requirements.txt": "api/requirements.txt",
+      "../api/desktop_service.py": "api/desktop_service.py",
+      "../shared/narrators.json": "shared/narrators.json",
+      "start-ai.ps1": "start-ai.ps1"
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "nsis": {
+        "installMode": "currentUser",
+        "sidebarImage": "icons/sidebar.bmp",
+        "headerImage": "icons/header.bmp",
+        "installerIcon": "icons/icon.ico"
+      }
+    }
+  }
+}

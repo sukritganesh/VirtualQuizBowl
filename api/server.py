@@ -1,12 +1,15 @@
 import asyncio
 import json
 import logging
+import os
+import secrets
 from typing import Annotated
 
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+from fastapi.middleware.cors import CORSMiddleware
 
 from . import inference, narration
 
@@ -36,15 +39,22 @@ async def narrate(choice: narration.SpeechRequest, request: Request):
 
 
 @app.middleware("http")
-async def local_browser(request: Request, call_next):
+async def local_client(request: Request, call_next):
     origin = request.headers.get("origin")
-    if origin and origin not in {"http://127.0.0.1:52741", "http://127.0.0.1:52742",
-                                 "http://localhost:52741", "http://localhost:52742"}:
-        return JSONResponse({"detail": "Open the game on its local address."}, status_code=403)
+    token = os.environ.get("VQB_SESSION_TOKEN")
+    if origin and (origin != "https://tauri.localhost" or not token):
+        return JSONResponse({"detail": "Open the Windows app."}, status_code=403)
+    if token and not secrets.compare_digest(request.headers.get("x-vqb-session", "").encode(), token.encode()):
+        return JSONResponse({"detail": "This session is no longer active."}, status_code=403)
     size = request.headers.get("content-length", "")
     if size.isdecimal() and int(size) > MAX_UPLOAD + 256 * 1024:
         return JSONResponse({"detail": "Recording exceeds the upload limit."}, status_code=413)
     return await call_next(request)
+
+
+app.add_middleware(CORSMiddleware, allow_origins=["https://tauri.localhost"],
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type", "X-VQB-Session"],
+                   expose_headers=["X-Narration-Word-Starts-Ms"])
 
 
 @app.exception_handler(inference.NotReady)

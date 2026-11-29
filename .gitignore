@@ -1,6 +1,9 @@
 /scratch/
+/src-tauri/target/
+/src-tauri/gen/
 /node_modules/
 /web/dist/
+/web/src/validate-set.cjs
 /web/node_modules/
 /.venv/
 /.models/

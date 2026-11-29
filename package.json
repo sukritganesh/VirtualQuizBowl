@@ -2,19 +2,24 @@
   "name": "virtual-quiz-bowl",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "test": "node --test web/tests/*.test.mjs"
+    "dev": "tauri build --debug --no-bundle --config src-tauri/tauri.local.conf.json && node scripts/local-desktop.mjs",
+    "build": "tauri build --bundles nsis",
+    "ui:build": "node scripts/compile-question-schema.mjs && tsc --noEmit && vite build",
+    "pretest": "node scripts/compile-question-schema.mjs",
+    "test": "node --disallow-code-generation-from-strings --test web/tests/*.test.mjs"
   },
   "dependencies": {
+    "@tauri-apps/api": "^2.13.0",
     "ajv": "^8.17.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "typescript": "~5.9.3",

@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
+import { isTauri } from '@tauri-apps/api/core'
+import { connectDesktopApi } from './desktopApi'
 import { Home, type RoundSession } from './Home'
 import { AudioProvider } from './AudioSettings'
 import { Session } from './Session'
@@ -12,4 +14,10 @@ function App() {
     : <Home onPlay={play}/>}</div>
 }
 
-createRoot(document.getElementById('root')!).render(<AudioProvider><App/></AudioProvider>)
+const root = createRoot(document.getElementById('root')!)
+if (isTauri()) {
+  connectDesktopApi()
+  root.render(<AudioProvider><App/></AudioProvider>)
+} else {
+  root.render(<main><h1>Virtual Quiz Bowl</h1><p>Open the installed Windows app to play.</p></main>)
+}

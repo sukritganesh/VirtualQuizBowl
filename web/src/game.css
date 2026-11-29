@@ -1,4 +1,10 @@
 .stage { min-height: 100vh; min-height: 100svh; }
+.local-ai { margin: 18px 0; padding: 14px 18px; border-left: 2px solid var(--ice); background: var(--surface); }
+.local-ai strong { color: var(--white); font-size: 15px; }
+.local-ai p, .ai-setup-action span { color: var(--silver); font-size: 13px; line-height: 1.5; }
+.local-ai p { margin: 5px 0 10px; overflow-wrap: anywhere; }
+.ai-setup-action { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ai-setup-action button { padding: 6px 10px; font-size: 13px; }
 .round-loading { flex: 1; width: min(100%, 760px); align-self: center; display: flex; flex-direction: column;
   justify-content: center; align-items: flex-start; padding: clamp(40px, 9vh, 100px) 0; }
 .round-loading h1 { margin: 12px 0 20px; font-size: clamp(38px, 6vw, 76px); line-height: 1.04;
