@@ -52,6 +52,7 @@
       },
       "nsis": {
         "installMode": "currentUser",
+        "installerHooks": "installer.nsh",
         "sidebarImage": "icons/sidebar.bmp",
         "headerImage": "icons/header.bmp",
         "installerIcon": "icons/icon.ico"
