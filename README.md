@@ -4,9 +4,11 @@ Play single-player buzzer trivia in an installed Windows app. Built-in question 
 
 ## Install the Windows beta
 
-1. On a Windows x64 PC with Windows 10 22H2 or Windows 11, download the `Virtual Quiz Bowl_0.1.0-beta.1_x64-setup.exe` installer. For a beta PR, open its **Windows beta installer** workflow run, download the **Virtual-Quiz-Bowl-Windows-x64** artifact, and extract the ZIP. Owner-published versions appear under [GitHub Releases](https://github.com/sukritganesh/VirtualQuizBowl/releases).
+1. On a Windows x64 PC with Windows 10 22H2 or Windows 11, download the `Virtual Quiz Bowl_0.1.0-beta.1_x64-setup.exe` installer. For a beta PR, sign in to GitHub, open its **Windows beta installer** workflow run, download the **Virtual-Quiz-Bowl-Windows-x64** artifact, and extract the ZIP. Owner-published versions appear under [GitHub Releases](https://github.com/sukritganesh/VirtualQuizBowl/releases).
 2. Run the installer, choose the install location, and launch **Virtual Quiz Bowl** from Start. Setup installs for the current user and can download Microsoft Edge WebView2 if the runtime is missing. This first beta is unsigned.
 3. On Home, choose **Browse**, select a question pack, and press **Play**. Buzz, reveal the answer, and mark it correct or incorrect yourself. Use **Import JSON** to open a pack from your PC.
+
+![The Windows installer welcome screen](docs/windows-installer.png)
 
 ### Enable spoken answer scoring
 

@@ -2,6 +2,9 @@ param([string]$DataDir, [string]$ResourceDir)
 $ErrorActionPreference = 'Stop'
 if ([Console]::ReadLine() -ne 'start') { exit 1 }
 [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+# A desktop launcher may inherit the module path of PowerShell 7. Use the
+# matching Windows PowerShell built-ins regardless of how the game was opened.
+$env:PSModulePath = [IO.Path]::Combine($PSHOME, 'Modules')
 function Step([string]$Message) { [Console]::WriteLine("STEP $Message") }
 
 try {
