@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [0.1.0-beta.1](https://github.com/sukritganesh/VirtualQuizBowl/releases/tag/v0.1.0-beta.1) · November 29, 2026
+
 - Virtual Quiz Bowl opens as an installed Windows desktop app. Play with manual scoring and a Windows voice while optional local speech and judging tools set up in the background. The beta includes a per-user installer and a separate local build for testing.
 
 - Home now alternates its two songs. Settings and the pause menu share two new songs that resume where you left off. Voice and sound previews temporarily mute the music.
