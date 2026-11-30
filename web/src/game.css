@@ -76,6 +76,9 @@
 .setting-row { padding: 24px 0; border-top: 1px solid var(--rule); }
 .setting-row label { font-size: 18px; font-weight: 600; }
 .setting-label { justify-content: space-between; }
+.fullscreen-setting { gap: 12px; cursor: pointer; }
+.fullscreen-setting kbd { margin-left: auto; color: var(--ice); }
+.fullscreen-setting input { width: 20px; height: 20px; margin: 0; accent-color: var(--ice); }
 .setting-label output { color: var(--ice); font: 16px var(--mono); }
 .setting-row input[type=range] { width: 100%; margin: 12px 0 0; height: 28px; accent-color: var(--ice); }
 .setting-row input:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }

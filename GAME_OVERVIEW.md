@@ -6,6 +6,8 @@ On the home screen, open **Browse** to explore question sets by category, or cho
 
 ## A trivia round
 
+Settings on Home and in the pause menu has a **Fullscreen** checkbox. **Alt+Enter** toggles borderless fullscreen on the current monitor throughout the game, including during a question. The game remembers the display mode on the next launch.
+
 Home alternates between two music tracks. Settings and the pause menu share a second pair. Each pair starts on a random track when you open the app and resumes where you left it when you return to its menu. Music is silent during rounds and mutes while you preview a voice or sound effect.
 
 Settings has separate music and narration volumes. Under **Host voice**, the default is **Kokoro · Liam**. Play a model or voice to hear the same fox sentence, then select its name to use it in rounds. In home Settings, expand **Sound effects** and open a cue’s dropdown. Play any clip to hear it, then select its name to use it for a valid buzz, a verdict, or either clock expiring. Quick mute silences all game audio. With narration muted or set to zero, the question highlights silently before the buzzer opens.

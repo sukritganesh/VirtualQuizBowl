@@ -4,6 +4,8 @@ Tauri 2 hosts the React round in Microsoft Edge WebView2 on Windows x64. The hos
 
 ## Desktop game window
 
+The Settings checkbox and Alt+Enter share Tauri’s native window fullscreen control. The WebView saves the last successful choice in local storage for that app profile and restores it at launch.
+
 Use the [UI pack](design/trivia-ui/SKILL.md) for screen layouts, narration highlighting, pause behavior, and visual references.
 
 - **React, TypeScript, and Vite** for the home screen and round UI. The game window validates the imported JSON set, checks that its mode is `trivia`, and keeps the current question and session score in memory.

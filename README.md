@@ -60,6 +60,8 @@ Set-Location -LiteralPath $gameInstall
 
 ## Test a local desktop build
 
+In builds after Beta 1, choose **Settings → Fullscreen** from Home or the pause menu to fill your monitor. **Alt+Enter** switches between fullscreen and windowed play, even during a question. The game remembers your choice when you close it.
+
 On Windows x64 install [Node.js 24+](https://nodejs.org/), [Rust stable MSVC](https://rustup.rs/), Microsoft's C++ build tools with the **Desktop development with C++** workload and Windows SDK, and [WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/). Open a new terminal so `cargo` is on PATH. These prerequisites are for contributors building the app.
 
 ```powershell

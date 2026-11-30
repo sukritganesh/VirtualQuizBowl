@@ -4,6 +4,7 @@ import { defaultAudio, playSound, speakQuestion, voiceSample, readAudioPreferenc
 import { NarratorPicker, narrationKey } from './NarratorPicker'
 import { SoundEffectPicker } from './SoundEffectPicker'
 import { MenuMusic, type MusicMenu } from './MenuMusic'
+import { FullscreenSetting } from './Fullscreen'
 
 const storageKey = 'virtual-quiz-bowl.audio'
 type AudioState = {
@@ -139,6 +140,7 @@ function SettingsPage({ back, showSoundEffects }: { back: () => void; showSoundE
       <header className="settings-rail"><button className="quiet" autoFocus onClick={back}>← Back</button><MuteButton/></header>
       <main className="settings-content">
         <h1 id="settings-title">Settings</h1>
+        <FullscreenSetting/>
         {volumeControl('volume', 'host-volume', 'Narration volume')}
         {volumeControl('musicVolume', 'music-volume', 'Music volume')}
         {showSoundEffects && <SoundEffectPicker preferences={preferences} playingFile={playing}

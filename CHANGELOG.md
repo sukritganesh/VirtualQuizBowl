@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Fill the current monitor with borderless fullscreen from Settings or by pressing Alt+Enter. The game remembers your choice the next time you open it.
+
 ## [0.1.0-beta.1](https://github.com/sukritganesh/VirtualQuizBowl/releases/tag/v0.1.0-beta.1) · November 29, 2026
 
 - Virtual Quiz Bowl opens as an installed Windows desktop app. Play with manual scoring and a Windows voice while optional local speech and judging tools set up in the background. The beta includes a per-user installer and a separate local build for testing.
